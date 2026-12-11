@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="288dp"
+            android:height="288dp"
+            android:viewportWidth="288"
+            android:viewportHeight="288">
+
+            <group
+                android:name="logo"
+                android:pivotX="144"
+                android:pivotY="144">
+
+                <group
+                    android:scaleX="2.6667"
+                    android:scaleY="2.6667">
+                    <path
+                        android:fillColor="#FFFFFFFF"
+                        android:pathData="M36,51h36v6h-36z" />
+                    <path
+                        android:fillColor="#FFFFFFFF"
+                        android:pathData="M29,40h7v28h-7z" />
+                    <path
+                        android:fillColor="#FFFFFFFF"
+                        android:pathData="M72,40h7v28h-7z" />
+                    <path
+                        android:fillColor="#FFFFFFFF"
+                        android:pathData="M23,46h6v16h-6z" />
+                    <path
+                        android:fillColor="#FFFFFFFF"
+                        android:pathData="M79,46h6v16h-6z" />
+                </group>
+            </group>
+        </vector>
+    </aapt:attr>
+
+    <target android:name="logo">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator
+                    android:duration="700"
+                    android:interpolator="@android:interpolator/fast_out_slow_in"
+                    android:propertyName="scaleX"
+                    android:valueFrom="0.55"
+                    android:valueTo="1"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="700"
+                    android:interpolator="@android:interpolator/fast_out_slow_in"
+                    android:propertyName="scaleY"
+                    android:valueFrom="0.55"
+                    android:valueTo="1"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="700"
+                    android:interpolator="@android:interpolator/fast_out_slow_in"
+                    android:propertyName="rotation"
+                    android:valueFrom="-20"
+                    android:valueTo="0"
+                    android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+</animated-vector>
