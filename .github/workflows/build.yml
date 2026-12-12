@@ -12,7 +12,6 @@ jobs:
 
       - name: Show files
         run: |
-          pwd
           ls -la
           ls -la app || true
 
@@ -26,7 +25,15 @@ jobs:
           gradle-version: 8.11.1
 
       - name: Build debug APK
-        run: gradle assembleDebug
+        run: |
+          gradle assembleDebug --console=plain > build.log 2>&1 || {
+            echo "=========== ASLI ERROR ==========="
+            grep -n -A15 "What went wrong" build.log
+            grep -n "^e: " build.log | head -30
+            echo "=========== LOG KA START ==========="
+            head -40 build.log
+            exit 1
+          }
 
       - uses: actions/upload-artifact@v4
         with:
