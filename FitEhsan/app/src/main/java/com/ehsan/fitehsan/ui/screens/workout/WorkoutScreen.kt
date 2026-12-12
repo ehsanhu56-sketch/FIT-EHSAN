@@ -477,4 +477,9 @@ private fun ActiveWorkout(
                     exerciseCount = exerciseCount,
                     saved = saved,
                     onSave = { saveAndFinish() },
-                    onDisca
+                    onDiscard = onExit
+                )
+            }
+        }
+    }
+}
