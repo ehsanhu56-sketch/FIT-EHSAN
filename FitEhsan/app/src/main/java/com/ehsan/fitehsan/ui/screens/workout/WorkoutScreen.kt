@@ -83,7 +83,6 @@ import kotlin.math.roundToInt
 
 private enum class Phase { PREVIEW, WORK, REST, DONE }
 
-/** One set of one exercise. A workout is a flat list of these. */
 private data class WorkoutStep(
     val exercise: Exercise,
     val planned: PlannedExercise,
@@ -153,7 +152,6 @@ private fun ActiveWorkout(
     val view = LocalView.current
     val haptic = LocalHapticFeedback.current
 
-    // Keep the screen awake while training.
     DisposableEffect(view) {
         view.keepScreenOn = true
         onDispose { view.keepScreenOn = false }
@@ -230,7 +228,6 @@ private fun ActiveWorkout(
         )
     }
 
-    // One tick per second while a timed phase is running.
     LaunchedEffect(phase, stepIndex, paused) {
         if (paused) return@LaunchedEffect
         if (phase != Phase.WORK && phase != Phase.REST) return@LaunchedEffect
@@ -296,7 +293,6 @@ private fun ActiveWorkout(
             .navigationBarsPadding()
             .padding(horizontal = 20.dp, vertical = 12.dp)
     ) {
-        // ---------- Top row ----------
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             RoundIconButton(
                 icon = Icons.Rounded.Close,
@@ -338,7 +334,6 @@ private fun ActiveWorkout(
         }
         Spacer(Modifier.height(16.dp))
 
-        // ---------- Phase content ----------
         AnimatedContent(
             targetState = phase,
             modifier = Modifier.weight(1f),
@@ -485,4 +480,9 @@ private fun ActiveWorkout(
                         Spacer(Modifier.height(12.dp))
                         Row(
                             Modifier.fillMaxWidth(),
-            
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            GlassButton(
+                                text = "+15 s",
+                                onClick = {
+                              
