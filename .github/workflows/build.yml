@@ -1,7 +1,6 @@
 name: Build APK
 
 on:
-  push:
   workflow_dispatch:
 
 jobs:
@@ -10,15 +9,35 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Fix layout and show files
+      - name: Fix settings file
         run: |
-          if [ ! -f FitEhsan/settings.gradle.kts ] && [ -f settings.gradle.kts ]; then
-            cp settings.gradle.kts FitEhsan/settings.gradle.kts
-          fi
-          echo "--- FitEhsan folder ---"
+          rm -f settings.gradle.kts
+          cat > FitEhsan/settings.gradle.kts <<'EOF'
+          pluginManagement {
+              repositories {
+                  google()
+                  mavenCentral()
+                  gradlePluginPortal()
+              }
+          }
+          dependencyResolutionManagement {
+              repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+              repositories {
+                  google()
+                  mavenCentral()
+              }
+          }
+          rootProject.name = "FitEhsan"
+          include(":app")
+          EOF
+          echo "--- FitEhsan ---"
           ls -la FitEhsan
+          echo "--- FitEhsan/gradle ---"
+          ls -la FitEhsan/gradle || echo "GRADLE FOLDER NAHI HAI"
           echo "--- FitEhsan/app ---"
           ls -la FitEhsan/app
+          echo "--- app/src/main ---"
+          ls -la FitEhsan/app/src/main || echo "SRC/MAIN NAHI HAI"
 
       - uses: actions/setup-java@v4
         with:
@@ -31,7 +50,13 @@ jobs:
 
       - name: Build debug APK
         working-directory: FitEhsan
-        run: gradle assembleDebug --console=plain
+        run: |
+          gradle assembleDebug --console=plain > build.log 2>&1 || {
+            echo "=========== ASLI ERROR ==========="
+            grep -n -A12 "What went wrong" build.log
+            grep -n "^e: " build.log | head -30
+            exit 1
+          }
 
       - uses: actions/upload-artifact@v4
         with:
