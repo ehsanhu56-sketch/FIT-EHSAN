@@ -10,10 +10,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Show files
+      - name: Fix layout and show files
         run: |
-          ls -la
-          ls -la app || true
+          if [ ! -f FitEhsan/settings.gradle.kts ] && [ -f settings.gradle.kts ]; then
+            cp settings.gradle.kts FitEhsan/settings.gradle.kts
+          fi
+          echo "--- FitEhsan folder ---"
+          ls -la FitEhsan
+          echo "--- FitEhsan/app ---"
+          ls -la FitEhsan/app
 
       - uses: actions/setup-java@v4
         with:
@@ -25,17 +30,10 @@ jobs:
           gradle-version: 8.11.1
 
       - name: Build debug APK
-        run: |
-          gradle assembleDebug --console=plain > build.log 2>&1 || {
-            echo "=========== ASLI ERROR ==========="
-            grep -n -A15 "What went wrong" build.log
-            grep -n "^e: " build.log | head -30
-            echo "=========== LOG KA START ==========="
-            head -40 build.log
-            exit 1
-          }
+        working-directory: FitEhsan
+        run: gradle assembleDebug --console=plain
 
       - uses: actions/upload-artifact@v4
         with:
           name: FitEhsan-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: "**/app-debug.apk"
