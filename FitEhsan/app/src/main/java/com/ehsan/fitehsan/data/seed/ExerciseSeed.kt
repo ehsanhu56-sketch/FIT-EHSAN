@@ -15,40 +15,40 @@ import com.ehsan.fitehsan.domain.model.FitnessLevel.INTERMEDIATE
 import com.ehsan.fitehsan.domain.model.MuscleGroup
 import com.ehsan.fitehsan.domain.model.MuscleGroup.ARMS
 import com.ehsan.fitehsan.domain.model.MuscleGroup.BACK
-import com.ehsan.fitehsan.domain.model.MuscleGroup.CARDIO
 import com.ehsan.fitehsan.domain.model.MuscleGroup.CHEST
-import com.ehsan.fitehsan.domain.model.MuscleGroup.CORE
-import com.ehsan.fitehsan.domain.model.MuscleGroup.FULL_BODY
 import com.ehsan.fitehsan.domain.model.MuscleGroup.LEGS
 import com.ehsan.fitehsan.domain.model.MuscleGroup.SHOULDERS
 
 object ExerciseSeed {
+    val all: List<Exercise> = ExerciseSeedPart1.items + ExerciseSeedPart2.items
+}
 
-    private fun ex(
-        id: Int,
-        name: String,
-        group: MuscleGroup,
-        equipment: Equipment,
-        level: FitnessLevel,
-        type: ExerciseType,
-        cal: Float,
-        description: String,
-        tips: String,
-        vararg steps: String
-    ) = Exercise(
-        id = id,
-        name = name,
-        muscleGroup = group,
-        equipment = equipment,
-        difficulty = level,
-        type = type,
-        description = description,
-        steps = steps.toList(),
-        tips = tips,
-        caloriesPerMinute = cal
-    )
+internal fun ex(
+    id: Int,
+    name: String,
+    group: MuscleGroup,
+    equipment: Equipment,
+    level: FitnessLevel,
+    type: ExerciseType,
+    cal: Float,
+    description: String,
+    tips: String,
+    vararg steps: String
+) = Exercise(
+    id = id,
+    name = name,
+    muscleGroup = group,
+    equipment = equipment,
+    difficulty = level,
+    type = type,
+    description = description,
+    steps = steps.toList(),
+    tips = tips,
+    caloriesPerMinute = cal
+)
 
-    val all: List<Exercise> = listOf(
+internal object ExerciseSeedPart1 {
+    val items: List<Exercise> = listOf(
 
         // ---------------- CHEST ----------------
         ex(1, "Push-Up", CHEST, NONE, BEGINNER, REPS, 7f,
@@ -322,38 +322,6 @@ object ExerciseSeed {
             "Keep the bar dragging close to your shins and thighs.",
             "Stand with the bar over your mid foot.",
             "Hinge down, grip the bar and flatten your back.",
-            "Push the floor away and stand tall."),
-
-        // ---------------- CORE ----------------
-        ex(45, "Plank", CORE, NONE, BEGINNER, TIME, 4f,
-            "The foundation of core stability.",
-            "Squeeze your glutes and breathe steadily.",
-            "Rest on your forearms and toes.",
-            "Keep your body in a straight line.",
-            "Hold for the full time."),
-        ex(46, "Crunches", CORE, NONE, BEGINNER, REPS, 4f,
-            "A simple move for the upper abs.",
-            "Lift with your abs, not by pulling your neck.",
-            "Lie on your back with knees bent.",
-            "Curl your shoulders off the floor.",
-            "Lower slowly."),
-        ex(47, "Bicycle Crunch", CORE, NONE, BEGINNER, REPS, 5f,
-            "Works the abs and obliques with a pedaling motion.",
-            "Rotate your shoulders, not just your elbows.",
-            "Lie on your back with hands behind your head.",
-            "Bring one elbow to the opposite knee.",
-            "Switch sides in a smooth rhythm."),
-        ex(48, "Dead Bug", CORE, NONE, BEGINNER, REPS, 4f,
-            "A gentle anti-extension drill that protects your lower back.",
-            "Keep your lower back pressed into the floor.",
-            "Lie on your back with arms up and knees bent over hips.",
-            "Lower your opposite arm and leg toward the floor.",
-            "Return and switch sides."),
-        ex(49, "Leg Raises", CORE, NONE, INTERMEDIATE, REPS, 5f,
-            "Targets the lower abs.",
-            "Bend your knees slightly if your back lifts off the floor.",
-            "Lie flat with legs straight.",
-            "Lift your legs to vertical.",
-            "Lower them without touching the floor."),
-        ex(50, "Russian Twist", CORE, NONE, INTERMEDIATE, REPS, 5f,
-      
+            "Push the floor away and stand tall.")
+    )
+}
